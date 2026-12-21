@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Компанії, Банки, Квартири та Акції | Homeland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="canonical" href="https://homeland.pp.ua/companies.html" />
+  <link rel="alternate" hreflang="uk" href="https://homeland.pp.ua/companies.html" />
+  <link rel="alternate" hreflang="en" href="https://homeland.pp.ua/en/companies.html" />
+  <link rel="alternate" hreflang="x-default" href="https://homeland.pp.ua/companies.html" />
+  <meta name="description" content="Система компаній на сервері Homeland: 6 типів бізнесу, 3D-квартири в одному чанку, приватні банки з депозитами і кредитами, біржа акцій та повний список команд /company." />
+
+  <style>
+    /* Акордеони типів компаній та FAQ */
+    .comp-accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.comp-acc {
+      background: var(--card-bg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    details.comp-acc:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    details.comp-acc[open] {
+      border-color: var(--acc-color, var(--primary));
+      background: rgba(15, 18, 26, 0.92);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    details.comp-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      user-select: none;
+    }
+
+    details.comp-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .comp-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .comp-acc-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .comp-acc-title-wrap {
+      min-width: 0;
+    }
+
+    .comp-acc-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-type-code {
+      font-family: monospace;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .comp-acc-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .comp-acc-arrow {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: transform 0.25s ease, color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    details.comp-acc[open] .comp-acc-arrow {
+      transform: rotate(180deg);
+      color: var(--acc-color, var(--primary));
+    }
+
+    .comp-acc-body {
+      padding: 0 1.3rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      animation: accReveal 0.2s ease;
+    }
+
+    @keyframes accReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .comp-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .comp-mini-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .comp-mini-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .comp-mini-box p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .comp-tip-line {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      font-size: 0.83rem;
+    }
+
+    /* Кнопки-фільтри команд */
+    .cmd-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.1rem;
+    }
+
+    .cmd-tab-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 15, 20, 0.7);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cmd-tab-btn:hover {
+      color: #fff;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .cmd-tab-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 10px;
+    }
+
+    .cmd-row-card {
+      background: var(--card-bg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease;
+    }
+
+    .cmd-row-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .cmd-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-role-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .cmd-role-pill.owner { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+    .cmd-role-pill.mayor { color: #60a5fa; background: rgba(59, 130, 246, 0.14); }
+    .cmd-role-pill.all   { color: #34d399; background: rgba(16, 185, 129, 0.12); }
+
+    .cmd-row-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Прогрес-кроки */
+    .quick-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .quick-step-box {
+      background: var(--card-bg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      position: relative;
+    }
+
+    .quick-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .quick-step-box h4 {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .quick-step-box p {
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Блок додаткових слотів */
+    .slots-cta-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(251, 191, 36, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 1.2rem;
+    }
+
+    .slots-cta-info h4 {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .slots-cta-info p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin: 0;
+    }
+
+    .acc-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .acc-ctrl-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .acc-ctrl-btn:hover {
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .cmd-list { grid-template-columns: 1fr; }
+      details.comp-acc > summary { padding: 0.95rem 1rem; }
+      .comp-acc-body { padding: 0 1rem 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow blob-1"></div>
+  <div class="bg-glow blob-2"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="logo.png" alt="Homeland Logo"> HOMELAND</a>
+      <nav><script src="nav.js"></script></nav>
+      <div class="nav-btns"><a href="https://discord.gg/F8avpX8Vug" target="_blank" class="btn-discord"><i class="fa-brands fa-discord"></i> Discord</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="glass-card header-titles">
+      <h1 class="gradient-text">КОМПАНІЇ, БАНКИ ТА АКЦІЇ</h1>
+      <p class="motto-text">Створюй бізнес, продавай квартири в одному чанку, відкривай банки та заробляй на дивідендах</p>
+
+      <div class="stats-container" style="margin-top: 1.4rem;">
+        <div class="stat-box">
+          <div class="stat-val" style="color: var(--primary);">6 типів</div>
+          <div class="stat-text">Окремі ніші: від ферм до банків і Brewery</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color: #fbbf24;">1 / 3</div>
+          <div class="stat-text">Базові слоти: на гравця / на націю</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color: #38bdf8;">10–30%</div>
+          <div class="stat-text">Пакети акцій на біржі з дивідендами</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-icon"><i class="fa-solid fa-landmark"></i></div>
+      <div class="warning-text">
+        <span>ГОЛОВНЕ ПРАВИЛО:</span> Штаб-квартиру (HQ) компанії можна створити <strong>лише в місті, яке входить до складу НАЦІЇ</strong>. Офіс і магазини мають бути реальними будівлями, а не 3 блоками землі (див. правила сервера).
+      </div>
+    </div>
+
+    <div class="glass-card">
+
+      <!-- СЕКЦІЯ 1: КОРОТКИЙ ГАЙД -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num">1</div> Як відкрити компанію за 5 кроків</div>
+        <div class="quick-steps">
+          <div class="quick-step-box">
+            <div class="quick-step-num">1</div>
+            <h4>Меню створення</h4>
+            <p>Введи <span class="cmd-badge" onclick="copyText('/company', 'Скопійовано!')">/company</span>, обери тип і напиши назву в чат (можна кілька слів, <strong>без крапок</strong>).</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">2</div>
+            <h4>Виділи 4 чанки</h4>
+            <p>1-й чанк береться сам. Пройдись ще по 3 вільних чанках цього міста і пиши <span class="cmd-badge" onclick="copyText('/company claim', 'Скопійовано!')">/company claim</span>.</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">3</div>
+            <h4>Облаштуй офіс</h4>
+            <p>Постав блоки всередині 4 чанків: <strong>5 кафедр, 15 книжкових полиць, 5 бочок</strong> (для банку — 5 золотих блоків, 5 кафедр, 10 полиць).</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">4</div>
+            <h4>Схвалення мером</h4>
+            <p>Мер відкриває <span class="cmd-badge" onclick="copyText('/company requests', 'Скопійовано!')">/company requests</span>. Якщо мер <strong>підняв ціну</strong> — ти сам підтверджуєш її через <span class="cmd-badge" onclick="copyText('/company confirm', 'Скопійовано!')">/company confirm</span>!</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">5</div>
+            <h4>Магазин та каса</h4>
+            <p>Поповни касу (<span class="cmd-badge" onclick="copyText('/company deposit 1000', 'Скопійовано!')">/company deposit</span>), зроби точку на 2 чанки (<span class="cmd-badge" onclick="copyText('/company createshop', 'Скопійовано!')">/company createshop</span>) і постав НПС!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЕКЦІЯ 2: 6 ТИПІВ КОМПАНІЙ (РОЗГОРТАЮТЬСЯ) -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num" style="background: #fbbf24; color: #000;">2</div> Типи компаній (натисни, щоб розгорнути)</div>
+        <div class="acc-controls">
+          <button class="acc-ctrl-btn" onclick="toggleAllCompAcc(true)"><i class="fa-solid fa-angles-down"></i> Розгорнути всі</button>
+          <button class="acc-ctrl-btn" onclick="toggleAllCompAcc(false)"><i class="fa-solid fa-angles-up"></i> Згорнути всі</button>
+        </div>
+
+        <div class="comp-accordion-list" id="companyTypesList">
+
+          <!-- AGRARIAN -->
+          <details class="comp-acc" style="--acc-color: #eab308;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #facc15;"><i class="fa-solid fa-wheat-awn"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Аграрна <span class="comp-type-code">AGRARIAN</span></div>
+                  <div class="comp-acc-sub">Їжа, врожай, риба та фермерська продукція</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Дозволені товари</div>
+                  <p>Пшениця, морква, картопля, насіння, м'ясо, риба, яблука, ягоди, хліб, торти, гарбузи, яйця курей, молоко, мед, сіно, кісткове борошно, какао, вовна, шкіра, незерський наріст.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ Блоки для HQ (4 чанки)</div>
+                  <p>5 кафедр (Lectern), 15 книжкових полиць (Bookshelf), 5 бочок (Barrel).</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛒 Блоки для магазину (2 чанки)</div>
+                  <p>3 скрині або бочки + 2 ліхтарі / світлокамені.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Фішка:</strong> Ідеально для скупівлі врожаю у новачків та постачання їжі на все місто або продажу власного урожаю щоб не упиратись в ліміти!
+              </div>
+            </div>
+          </details>
+
+          <!-- HOUSING -->
+          <details class="comp-acc" style="--acc-color: #ef4444;" open>
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #f87171;"><i class="fa-solid fa-house-chimney"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Житлова <span class="comp-type-code">HOUSING</span> <span class="badge-tag emerald" style="margin:0; font-size:0.62rem;">3D-Квартири</span></div>
+                  <div class="comp-acc-sub">Продаж кімнат/квартир по 2 точках + будматеріали</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🔑 Головна суперсила</div>
+                  <p>Видає <strong>«Інструмент забудовника»</strong> (<span class="cmd-badge" onclick="copyText('/company apt wand', 'Скопійовано!')">/company apt wand</span>) — виділяєш 2 точки ЛКМ/ПКМ як топориком і виставляєш окрему квартиру на продаж! У <strong>1 чанку</strong> може жити одразу кілька гравців, і кожен має свій власний приват.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Дозволені товари</div>
+                  <p>Будівельні блоки: цегла, дошки, бетон, камінь, скло, теракота, пісок, гравій, кварц, сланець, мідь, двері, люки, паркани, сходи, плити, ліхтарі, ліжка, килими, вовна.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ Блоки для HQ (4 чанки)</div>
+                  <p>5 кафедр, 15 книжкових полиць, 5 бочок.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Як купити квартиру:</strong> Гравець заходить усередину кімнати і пише <span class="cmd-badge" onclick="copyText('/company apt buy', 'Скопійовано!')">/company apt buy</span>. Голограма автоматично стає «ПРОДАНО»!
+              </div>
+            </div>
+          </details>
+
+          <!-- JEWELRY -->
+          <details class="comp-acc" style="--acc-color: #38bdf8;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #38bdf8;"><i class="fa-solid fa-gem"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Ювелірна <span class="comp-type-code">JEWELRY</span></div>
+                  <div class="comp-acc-sub">Руди, злитки, алмази, незерит та мінерали</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Дозволені товари</div>
+                  <p>Алмази, золото, смарагди, залізо, вугілля, мідь, лазурит, редстоун, незерит, стародавні уламки, аметист, кварц, кремінь, обсидіан, світлопил (блоки, руди, сира руда, злитки, самородки).</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ Блоки для HQ (4 чанки)</div>
+                  <p>5 кафедр, 15 книжкових полиць, 5 бочок.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛒 Блоки для магазину (2 чанки)</div>
+                  <p>3 скрині або бочки + 2 ліхтарі / світлокамені.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- LOGGING -->
+          <details class="comp-acc" style="--acc-color: #10b981;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #34d399;"><i class="fa-solid fa-tree"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Лісовирубна <span class="comp-type-code">LOGGING</span></div>
+                  <div class="comp-acc-sub">Деревина, дошки, саджанці та деревне вугілля</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Дозволені товари</div>
+                  <p>Усі види колод, деревини, обтесаних колод, дошок, листя, саджанців, стебел Незеру, бамбуку, коріння мангрів, палиць та деревного вугілля.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ Блоки для HQ (4 чанки)</div>
+                  <p>5 кафедр, 15 книжкових полиць, 5 бочок.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛒 Блоки для магазину (2 чанки)</div>
+                  <p>3 скрині або бочки + 2 ліхтарі / світлокамені.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Фішка:</strong> Найкращий постачальник матеріалів для великих міських забудов та шедеврів архітектури!
+              </div>
+            </div>
+          </details>
+
+          <!-- BANK -->
+          <details class="comp-acc" style="--acc-color: #f59e0b;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #fbbf24;"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Приватний Банк <span class="comp-type-code">BANK</span> <span class="badge-tag gold" style="margin:0; font-size:0.62rem;">Кредити &amp; Депозити</span></div>
+                  <div class="comp-acc-sub">Депозити, кредити, власні ставки та кредитний рейтинг</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏦 Налаштування власника</div>
+                  <p>У меню банку власник сам міняє: <strong>увімк/вимк кредити</strong>, ставку депозиту (%/день), ставку кредиту (%/день), макс. суму позики, термін (1–60 дн.), мін. годин гри та мін. рейтинг клієнта (0–100).</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛡️ Захист від скаму/твінків</div>
+                  <p>Лише <strong>1 активний кредит</strong> на весь сервер. Стартовий рейтинг <code>50/100</code> (+10 за вчасне погашення, -30 за прострочення + щоденне автосписання боргу на користь банку).</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ Блоки для HQ (4 чанки)</div>
+                  <p><strong>5 золотих блоків</strong> (Gold Block), 5 кафедр, 10 книжкових полиць.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Зручне меню:</strong> ПКМ по НПС банку відкриває вибір: <strong>Банківські послуги</strong> або <strong>Магазин банку</strong> (золото, алмази, смарагди, папір, книги).
+              </div>
+            </div>
+          </details>
+
+          <!-- ALCOHOL -->
+          <details class="comp-acc" style="--acc-color: #a855f7;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #c084fc;"><i class="fa-solid fa-wine-bottle"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Алкогольна / Бар <span class="comp-type-code">ALCOHOL</span></div>
+                  <div class="comp-acc-sub">Продаж крафтових напоїв плагіна Brewery</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Дозволені товари</div>
+                  <p>Усі зілля та напої <strong>Brewery</strong> (звичайні, вибухові, туманні), бочки, скляні пляшечки та пляшечки меду.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🔐 Збереження рецептів</div>
+                  <p>Склад зберігає точну копію кожного напою разом із якістю, витримкою та тегами! Підробити товар на ковадлі неможливо.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ Блоки для HQ (4 чанки)</div>
+                  <p>5 кафедр, 15 книжкових полиць, 5 бочок.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Фішка:</strong> Відкрий бар або паб й продавай фірмові напої — див. усі рецепти у розділі <a href="brewery.html" style="color: #c084fc; font-weight: 600;">Броварня</a>!
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </div>
+
+      <!-- СЕКЦІЯ 3: АКЦІЇ, ПОДАТКИ ТА ВІЙНИ -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num" style="background: #38bdf8; color: #000;">3</div> Біржа акцій, Податки, Банкрутство та Війни</div>
+        <div class="cards-grid">
+          <div class="card-item">
+            <span class="badge-tag blue">Інвестиції</span>
+            <h4>📈 Акції та дивіденди</h4>
+            <p>Зроби компанію <strong>Публічною</strong> і продавай пакети <strong>10% / 20% / 30%</strong> (мін. 10% лишається засновнику). На <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>: ЛКМ — купити собі (дивіденди тобі), ПКМ — від імені компанії (дивіденди на баланс компанії).</p>
+          </div>
+          <div class="card-item">
+            <span class="badge-tag gold">Щоденні витрати</span>
+            <h4>⚖️ Податок та логістика</h4>
+            <p>Раз на 24 години списується <strong>податок нації</strong> (базово <code>100₴</code>, король змінює — йде в казну нації) + <strong>логістика</strong> (<code>0.15₴/блок</code> від HQ до кожного магазину, макс <code>1000₴</code>; інший світ — <code>250₴</code>).</p>
+          </div>
+          <div class="card-item">
+            <span class="badge-tag" style="background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3);">Ризик</span>
+            <h4>💸 Банкрутство (3 дні)</h4>
+            <p>Нема грошей на податки — капає борг (<code>+10%/день</code>) і штраф репутації (<code>150₴/день</code>). Погасити: <span class="cmd-badge" onclick="copyText('/company paydebt', 'Скопійовано!')">/company paydebt</span>. На <strong>3-й день</strong> компанія зникає, а чанки повертаються місту!</p>
+          </div>
+          <div class="card-item">
+            <span class="badge-tag emerald">Геополітика</span>
+            <h4>⚔️ Переїзд і конфіскація</h4>
+            <p><strong>Переїзд HQ:</strong> <code>500₴</code> у мирний час / <code>3500₴</code> у війну.<br><strong>Віджим чанків мером:</strong> у мирний час штраф <code>500₴/чанк</code> із казни міста компанії, а <strong>під час війни — 0₴ (безкоштовно)!</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЕКЦІЯ 4: УСІ КОМАНДИ З ФІЛЬТРОМ -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num"><i class="fa-solid fa-terminal"></i></div> Усі команди (клікніть, щоб скопіювати)</div>
+
+        <div class="cmd-tabs" id="cmdTabs">
+          <button class="cmd-tab-btn active" onclick="filterCommands('all', this)">Усі</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('main', this)">Основні</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('land', this)">Земля &amp; HQ</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('trade', this)">Магазини, НПС &amp; Банк</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('apt', this)">Квартири</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('mayor', this)">Мерам &amp; Королям</button>
+        </div>
+
+        <div class="cmd-list" id="cmdList">
+          <!-- ОСНОВНІ -->
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company', 'Скопійовано!')">/company</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Головне меню компанії: створення, склад, акції, історія, банк, перемикач компаній.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Біржа акцій: купівля 10/20/30% приватно (ЛКМ) або від імені компанії (ПКМ).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company history', 'Скопійовано!')">/company history</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Історія всіх операцій балансу, продажів, податків та дивідендів.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company deposit ', 'Скопійовано!')">/company deposit &lt;сума&gt;</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Поповнити касу компанії (потрібно для скупки товарів, податків та видачі кредитів).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company withdraw ', 'Скопійовано!')">/company withdraw &lt;сума&gt;</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Зняти гроші з балансу компанії на свій особистий рахунок.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company paydebt', 'Скопійовано!')">/company paydebt</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Погасити борги й штраф репутації, щоб вийти зі стану банкрутства.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company select ', 'Скопійовано!')">/company select [назва]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Показати список ваших компаній або перемкнути активну (якщо є кілька слотів).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company help', 'Скопійовано!')">/company help</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Коротка довідка команд прямо в чаті гри.</p>
+          </div>
+
+          <!-- ЗЕМЛЯ & HQ -->
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company claim', 'Скопійовано!')">/company claim [ціна]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Додати чанк під штаб-квартиру або переїзд (потрібно 4 чанки в одному місті).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company createshop', 'Скопійовано!')">/company createshop [ціна]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Виділити 1-й чанк для нового магазину чи відділення банку.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company claimshop', 'Скопійовано!')">/company claimshop [ціна]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Додати 2-й чанк магазину та запустити перевірку блоків (3 скрині/бочки + 2 ліхтарі).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company claimland', 'Скопійовано!')">/company claimland [ціна]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Надіслати запит меру на купівлю 1 додаткового чанку землі.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company unclaim', 'Скопійовано!')">/company unclaim</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Відмовитись від поточного чанку і повернути його місту (не для HQ або проданої квартири).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company transferland ', 'Скопійовано!')">/company transferland &lt;компанія&gt;</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Передати поточний чанк іншій своїй компанії (без HQ, магазинів чи квартир).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company relocate', 'Скопійовано!')">/company relocate [ціна]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Почати переїзд HQ в інше місто/націю (500₴ мир / 3500₴ війна + земля).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company trust add ', 'Скопійовано!')">/company trust &lt;add|remove|list&gt; [нік]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Видати, забрати або переглянути довірених гравців на чанках компанії.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company confirm', 'Скопійовано!')">/company confirm [id]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Підтвердити підвищену ціну землі, яку запропонував мер.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company decline', 'Скопійовано!')">/company decline [id]</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Відмовитись від підвищеної ціни мера та скасувати запит.</p>
+          </div>
+
+          <!-- ТОРГІВЛЯ, НПС & БАНК -->
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company shop ', 'Скопійовано!')">/company shop &lt;назва&gt;</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Відкрити вітрину магазину (стоячи на території компанії). ЛКМ — купити, ПКМ — продати.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company bank ', 'Скопійовано!')">/company bank [назва]</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Відкрити меню банку (депозити, кредити, рейтинг, налаштування для власника).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company npc spawn', 'Скопійовано!')">/company npc &lt;spawn|tp|delete&gt;</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Створити, перемістити до себе або видалити НПС-продавця / банкіра біля точки.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company holo ', 'Скопійовано!')">/company holo &lt;hq|shop&gt;</span>
+              <span class="cmd-role-pill owner">Власнику</span>
+            </div>
+            <p class="cmd-row-desc">Пересунути голограму штаб-квартири або найближчого магазину на вашу позицію.</p>
+          </div>
+
+          <!-- КВАРТИРИ -->
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt wand', 'Скопійовано!')">/company apt wand</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">Отримати інструмент забудовника (ЛКМ — точка 1, ПКМ — точка 2).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt create ', 'Скопійовано!')">/company apt create &lt;назва&gt; &lt;ціна&gt;</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">Виставити виділену 3D-кімнату/ділянку на продаж (без крапок у назві).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt buy', 'Скопійовано!')">/company apt buy</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Купити квартиру, стоячи всередині неї. Дає приват саме на цю кімнату!</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt holo ', 'Скопійовано!')">/company apt holo &lt;назва&gt;</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">Перемістити голограму квартири до себе.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt delete ', 'Скопійовано!')">/company apt delete &lt;назва&gt;</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">Видалити ще не продану квартиру.</p>
+          </div>
+
+          <!-- МЕРАМ & КОРОЛЯМ -->
+          <div class="cmd-row-card" data-cat="mayor">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company requests', 'Скопійовано!')">/company requests</span>
+              <span class="cmd-role-pill mayor">Мер</span>
+            </div>
+            <p class="cmd-row-desc">Меню запитів міста: ЛКМ — схвалити, SHIFT+ЛКМ — змінити ціну, ПКМ — відхилити.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="mayor">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company confiscate', 'Скопійовано!')">/company confiscate [all]</span>
+              <span class="cmd-role-pill mayor">Мер</span>
+            </div>
+            <p class="cmd-row-desc">Конфіскувати 1 чанк (або всі в місті). Мир: 500₴/чанк компанії, війна: 0₴!</p>
+          </div>
+          <div class="cmd-row-card" data-cat="mayor">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company nationtax ', 'Скопійовано!')">/company nationtax &lt;сума&gt;</span>
+              <span class="cmd-role-pill mayor">Король</span>
+            </div>
+            <p class="cmd-row-desc">Встановити щоденний податок компаній у казну вашої нації.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЕКЦІЯ 5: КОРОТКИЙ FAQ -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num" style="background: #a855f7;">4</div> Часті питання (FAQ)</div>
+        <div class="comp-accordion-list">
+          <details class="comp-acc" style="--acc-color: #34d399;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Як продати квартиру в одному чанку кільком гравцям?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Створи <strong>Житлову компанію (HOUSING)</strong>, візьми <span class="cmd-badge" onclick="copyText('/company apt wand', 'Скопійовано!')">/company apt wand</span>, виділи ЛКМ/ПКМ кожну кімнату окремо (як топориком) і створи квартири через <span class="cmd-badge" onclick="copyText('/company apt create kv1 500', 'Скопійовано!')">/company apt create</span>. Кожен покупець отримає приват рівно на свою кімнату!
+            </div>
+          </details>
+          <details class="comp-acc" style="--acc-color: #fbbf24;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Чому пише «Недостатньо коштів» при скупці або «Чанк іншої компанії»?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              • Для скупки товарів поповни касу компанії: <span class="cmd-badge" onclick="copyText('/company deposit 1000', 'Скопійовано!')">/company deposit 1000</span>.<br>
+              • Якщо виділяєш квартиру на чанку іншої своєї компанії — увімкни межі чанків (<code>F3+G</code>), стань на потрібний чанк і перекинь його через <span class="cmd-badge" onclick="copyText('/company transferland ', 'Скопійовано!')">/company transferland &lt;назва_житлової&gt;</span>.
+            </div>
+          </details>
+          <details class="comp-acc" style="--acc-color: #60a5fa;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Чому я не можу взяти кредит у банку?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Перевір 4 умови: чи увімкнена видача кредитів у банку, чи немає в тебе вже іншого кредиту на сервері (ліміт — 1), чи вистачає награних годин і чи достатній твій кредитний рейтинг під вимоги саме цього банку.
+            </div>
+          </details>
+        </div>
+
+        <div class="slots-cta-box">
+          <div class="slots-cta-info">
+            <h4>🎟️ Потрібно більше компаній?</h4>
+            <p>Базово на сезон: <strong>1 компанія на гравця</strong> та <strong>3 компанії на націю</strong>. Додаткові сезонні слоти (діють до вайпу) можна взяти окремо або вигідними комбо-бандлами!</p>
+          </div>
+          <a href="https://donate.homeland.pp.ua/" target="_blank" class="btn-donate">
+            <i class="fa-solid fa-gem"></i> Розширити слоти
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer><p>Homeland Network © 2026. «Твоя земля. Твоя історія.»</p></footer>
+
+  <div id="toast"></div>
+
+  <script>
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text);
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function toggleAllCompAcc(openState) {
+      document.querySelectorAll('#companyTypesList details.comp-acc').forEach(el => {
+        el.open = openState;
+      });
+    }
+
+    function filterCommands(category, btn) {
+      document.querySelectorAll('.cmd-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('#cmdList .cmd-row-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-cat') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

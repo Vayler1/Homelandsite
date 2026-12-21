@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Companies, Banks, Apartments &amp; Stock Market | Homeland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="canonical" href="https://homeland.pp.ua/en/companies.html" />
+  <link rel="alternate" hreflang="uk" href="https://homeland.pp.ua/companies.html" />
+  <link rel="alternate" hreflang="en" href="https://homeland.pp.ua/en/companies.html" />
+  <link rel="alternate" hreflang="x-default" href="https://homeland.pp.ua/companies.html" />
+  <meta name="description" content="Homeland Companies system: 6 business specializations, 3D apartments inside a single chunk, private banks with loans & deposits, stock exchange, and complete /company commands." />
+
+  <style>
+    .comp-accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details.comp-acc {
+      background: var(--card-bg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    details.comp-acc:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    details.comp-acc[open] {
+      border-color: var(--acc-color, var(--primary));
+      background: rgba(15, 18, 26, 0.92);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    details.comp-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      user-select: none;
+    }
+
+    details.comp-acc > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .comp-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .comp-acc-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .comp-acc-title-wrap {
+      min-width: 0;
+    }
+
+    .comp-acc-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .comp-type-code {
+      font-family: monospace;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .comp-acc-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .comp-acc-arrow {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      transition: transform 0.25s ease, color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    details.comp-acc[open] .comp-acc-arrow {
+      transform: rotate(180deg);
+      color: var(--acc-color, var(--primary));
+    }
+
+    .comp-acc-body {
+      padding: 0 1.3rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      animation: accReveal 0.2s ease;
+    }
+
+    @keyframes accReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .comp-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .comp-mini-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .comp-mini-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .comp-mini-box p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .comp-tip-line {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      font-size: 0.83rem;
+    }
+
+    .cmd-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.1rem;
+    }
+
+    .cmd-tab-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 15, 20, 0.7);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cmd-tab-btn:hover {
+      color: #fff;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .cmd-tab-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 10px;
+    }
+
+    .cmd-row-card {
+      background: var(--card-bg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.2s ease;
+    }
+
+    .cmd-row-card:hover {
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .cmd-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-role-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .cmd-role-pill.owner { color: #fbbf24; background: rgba(251, 191, 36, 0.12); }
+    .cmd-role-pill.mayor { color: #60a5fa; background: rgba(59, 130, 246, 0.14); }
+    .cmd-role-pill.all   { color: #34d399; background: rgba(16, 185, 129, 0.12); }
+
+    .cmd-row-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .quick-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .quick-step-box {
+      background: var(--card-bg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+
+    .quick-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .quick-step-box h4 {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .quick-step-box p {
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .slots-cta-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(251, 191, 36, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 1.2rem;
+    }
+
+    .slots-cta-info h4 {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .slots-cta-info p {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      margin: 0;
+    }
+
+    .acc-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .acc-ctrl-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.38rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .acc-ctrl-btn:hover {
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .cmd-list { grid-template-columns: 1fr; }
+      details.comp-acc > summary { padding: 0.95rem 1rem; }
+      .comp-acc-body { padding: 0 1rem 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow blob-1"></div>
+  <div class="bg-glow blob-2"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo"><img src="../logo.png" alt="Homeland Logo"> HOMELAND</a>
+      <nav><script src="../nav.js"></script></nav>
+      <div class="nav-btns"><a href="https://discord.gg/F8avpX8Vug" target="_blank" class="btn-discord"><i class="fa-brands fa-discord"></i> Discord</a></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="glass-card header-titles">
+      <h1 class="gradient-text">COMPANIES, BANKS &amp; SHARES</h1>
+      <p class="motto-text">Build businesses, sell apartments inside a single chunk, run private banks, and earn dividends</p>
+
+      <div class="stats-container" style="margin-top: 1.4rem;">
+        <div class="stat-box">
+          <div class="stat-val" style="color: var(--primary);">6 Types</div>
+          <div class="stat-text">Specialized niches: from farms to banks &amp; Brewery</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color: #fbbf24;">1 / 3</div>
+          <div class="stat-text">Default slots: per player / per nation</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color: #38bdf8;">10–30%</div>
+          <div class="stat-text">Share packages on the stock market</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-icon"><i class="fa-solid fa-landmark"></i></div>
+      <div class="warning-text">
+        <span>KEY REQUIREMENT:</span> A company headquarters (HQ) can only be founded inside a town that belongs to a <strong>NATION</strong>. All offices and stores must be proper buildings (walls, roof, interior) — not bare blocks on dirt.
+      </div>
+    </div>
+
+    <div class="glass-card">
+
+      <!-- SECTION 1: QUICK START -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num">1</div> Open Your Company in 5 Steps</div>
+        <div class="quick-steps">
+          <div class="quick-step-box">
+            <div class="quick-step-num">1</div>
+            <h4>Choose a Type</h4>
+            <p>Run <span class="cmd-badge" onclick="copyText('/company', 'Copied!')">/company</span>, pick one of 6 specializations, and type the name in chat (spaces allowed, <strong>no dots</strong>).</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">2</div>
+            <h4>Claim 4 Chunks</h4>
+            <p>Your first chunk is added automatically. Stand in 3 more free chunks of the same town and run <span class="cmd-badge" onclick="copyText('/company claim', 'Copied!')">/company claim</span>.</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">3</div>
+            <h4>Furnish Your HQ</h4>
+            <p>Place inside the 4 chunks: <strong>5 lecterns, 15 bookshelves, 5 barrels</strong> (Banks need 5 gold blocks, 5 lecterns, 10 bookshelves).</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">4</div>
+            <h4>Mayor Approval</h4>
+            <p>The mayor reviews it via <span class="cmd-badge" onclick="copyText('/company requests', 'Copied!')">/company requests</span>. If the mayor <strong>raises the price</strong>, you must approve it via <span class="cmd-badge" onclick="copyText('/company confirm', 'Copied!')">/company confirm</span>!</p>
+          </div>
+          <div class="quick-step-box">
+            <div class="quick-step-num">5</div>
+            <h4>Cash &amp; Storefront</h4>
+            <p>Fund your company (<span class="cmd-badge" onclick="copyText('/company deposit 1000', 'Copied!')">/company deposit</span>), open a 2-chunk shop (<span class="cmd-badge" onclick="copyText('/company createshop', 'Copied!')">/company createshop</span>), and spawn an NPC!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: 6 COMPANY TYPES (ACCORDION) -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num" style="background: #fbbf24; color: #000;">2</div> Company Types (click to expand)</div>
+        <div class="acc-controls">
+          <button class="acc-ctrl-btn" onclick="toggleAllCompAcc(true)"><i class="fa-solid fa-angles-down"></i> Expand all</button>
+          <button class="acc-ctrl-btn" onclick="toggleAllCompAcc(false)"><i class="fa-solid fa-angles-up"></i> Collapse all</button>
+        </div>
+
+        <div class="comp-accordion-list" id="companyTypesList">
+
+          <!-- AGRARIAN -->
+          <details class="comp-acc" style="--acc-color: #eab308;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #facc15;"><i class="fa-solid fa-wheat-awn"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Agrarian <span class="comp-type-code">AGRARIAN</span></div>
+                  <div class="comp-acc-sub">Crops, food, fish, and farm produce</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Allowed Goods</div>
+                  <p>Wheat, carrots, potatoes, seeds, meats, fish, apples, berries, bread, cakes, pumpkins, chicken eggs, milk, honey, hay, bone meal, cocoa beans, wool, leather, nether wart.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ HQ Requirements (4 chunks)</div>
+                  <p>5 Lecterns, 15 Bookshelves, 5 Barrels.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛒 Shop Requirements (2 chunks)</div>
+                  <p>3 chests or barrels + 2 lanterns / glowstone.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Tip:</strong> Great for buying crops from rookies and supplying food during nation wars! <em>(Spawn eggs are blocked.)</em>
+              </div>
+            </div>
+          </details>
+
+          <!-- HOUSING -->
+          <details class="comp-acc" style="--acc-color: #ef4444;" open>
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #f87171;"><i class="fa-solid fa-house-chimney"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Housing &amp; Real Estate <span class="comp-type-code">HOUSING</span> <span class="badge-tag emerald" style="margin:0; font-size:0.62rem;">3D Apartments</span></div>
+                  <div class="comp-acc-sub">Sell custom 3D rooms/apartments + building blocks</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🔑 Unique Feature</div>
+                  <p>Unlocks the <strong>Builder Wand</strong> (<span class="cmd-badge" onclick="copyText('/company apt wand', 'Copied!')">/company apt wand</span>) — select 2 corners (LMB/RMB) and put any room on sale! Multiple players can live inside <strong>a single chunk</strong>, each with their own private protection.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Allowed Goods</div>
+                  <p>Building blocks: bricks, planks, concrete, stone, glass, terracotta, sand, gravel, quartz, deepslate, copper, doors, trapdoors, fences, stairs, slabs, lanterns, beds, carpets, wool.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ HQ Requirements (4 chunks)</div>
+                  <p>5 Lecterns, 15 Bookshelves, 5 Barrels.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Buying a unit:</strong> Stand inside the apartment and run <span class="cmd-badge" onclick="copyText('/company apt buy', 'Copied!')">/company apt buy</span>. The hologram flips to SOLD automatically!
+              </div>
+            </div>
+          </details>
+
+          <!-- JEWELRY -->
+          <details class="comp-acc" style="--acc-color: #38bdf8;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #38bdf8;"><i class="fa-solid fa-gem"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Jewelry &amp; Mining <span class="comp-type-code">JEWELRY</span></div>
+                  <div class="comp-acc-sub">Ores, ingots, diamonds, netherite &amp; minerals</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Allowed Goods</div>
+                  <p>Diamonds, gold, emeralds, iron, coal, copper, lapis, redstone, netherite, ancient debris, amethyst, quartz, flint, obsidian, glowstone dust (blocks, ores, raw ores, ingots, nuggets).</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ HQ Requirements (4 chunks)</div>
+                  <p>5 Lecterns, 15 Bookshelves, 5 Barrels.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛒 Shop Requirements (2 chunks)</div>
+                  <p>3 chests or barrels + 2 lanterns / glowstone.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Tip:</strong> Set up buy orders near mining towns and resell refined resources in your nation's capital! <em>(Weapons, armor &amp; tools are blocked.)</em>
+              </div>
+            </div>
+          </details>
+
+          <!-- LOGGING -->
+          <details class="comp-acc" style="--acc-color: #10b981;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #34d399;"><i class="fa-solid fa-tree"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Logging &amp; Timber <span class="comp-type-code">LOGGING</span></div>
+                  <div class="comp-acc-sub">Logs, planks, saplings, bamboo &amp; charcoal</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Allowed Goods</div>
+                  <p>All log types, stripped logs, wood, planks, leaves, saplings, Nether stems/hyphae, bamboo, mangrove roots, sticks, and charcoal.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ HQ Requirements (4 chunks)</div>
+                  <p>5 Lecterns, 15 Bookshelves, 5 Barrels.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛒 Shop Requirements (2 chunks)</div>
+                  <p>3 chests or barrels + 2 lanterns / glowstone.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Tip:</strong> Essential supplier for mega-builds, town districts, and grand architectural landmarks!
+              </div>
+            </div>
+          </details>
+
+          <!-- BANK -->
+          <details class="comp-acc" style="--acc-color: #f59e0b;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #fbbf24;"><i class="fa-solid fa-building-columns"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Private Bank <span class="comp-type-code">BANK</span> <span class="badge-tag gold" style="margin:0; font-size:0.62rem;">Loans &amp; Deposits</span></div>
+                  <div class="comp-acc-sub">Deposits, loans, custom interest rates &amp; credit scores</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏦 Owner Controls</div>
+                  <p>Right inside the bank GUI you configure: <strong>toggle loans on/off</strong>, deposit rate (%/day), loan rate (%/day), max loan amount, loan duration (1–60 days), min playtime hours &amp; min credit score (0–100).</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🛡️ Anti-Abuse Safeguards</div>
+                  <p>Strictly <strong>1 active loan</strong> per player server-wide. Starting credit score is <code>50/100</code> (+10 on-time repayment, -30 overdue + automatic daily debt seizure back to the bank).</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ HQ Requirements (4 chunks)</div>
+                  <p><strong>5 Gold Blocks</strong>, 5 Lecterns, 10 Bookshelves.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Choice Menu:</strong> Right-clicking a bank NPC lets players choose between <strong>Banking Services</strong> or the <strong>Bank Shop</strong> (gold, diamonds, emeralds, paper, books).
+              </div>
+            </div>
+          </details>
+
+          <!-- ALCOHOL -->
+          <details class="comp-acc" style="--acc-color: #a855f7;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-icon" style="color: #c084fc;"><i class="fa-solid fa-wine-bottle"></i></div>
+                <div class="comp-acc-title-wrap">
+                  <div class="comp-acc-title">Brewery / Bar <span class="comp-type-code">ALCOHOL</span></div>
+                  <div class="comp-acc-sub">Crafted drinks from the Brewery plugin</div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              <div class="comp-detail-grid">
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">📦 Allowed Goods</div>
+                  <p>All <strong>Brewery</strong> drinks &amp; potions (regular, splash, lingering), barrels, glass bottles, and honey bottles.</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🔐 Recipe Integrity</div>
+                  <p>The warehouse stores an exact copy of every brew including age, quality, and tags. Anvil-renamed fakes are completely blocked!</p>
+                </div>
+                <div class="comp-mini-box">
+                  <div class="comp-mini-label">🏛️ HQ Requirements (4 chunks)</div>
+                  <p>5 Lecterns, 15 Bookshelves, 5 Barrels.</p>
+                </div>
+              </div>
+              <div class="comp-tip-line">
+                <i class="fa-solid fa-lightbulb"></i> <strong>Tip:</strong> Open a tavern in your capital and sell aged brews — see all recipes in the <a href="brewery.html" style="color: #c084fc; font-weight: 600;">Brewery</a> guide!
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </div>
+
+      <!-- SECTION 3: SHARES, TAXES & WARS -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num" style="background: #38bdf8; color: #000;">3</div> Stock Market, Taxes, Bankruptcy &amp; Wars</div>
+        <div class="cards-grid">
+          <div class="card-item">
+            <span class="badge-tag blue">Investments</span>
+            <h4>📈 Shares &amp; Dividends</h4>
+            <p>Switch your company to <strong>Public</strong> and list <strong>10% / 20% / 30%</strong> packages (min 10% stays with the founder). On <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>: LMB buys privately (dividends to you), RMB buys as your company (dividends to your company balance).</p>
+          </div>
+          <div class="card-item">
+            <span class="badge-tag gold">Daily Upkeep</span>
+            <h4>⚖️ Taxes &amp; Logistics</h4>
+            <p>Every 24 hours companies pay <strong>nation tax</strong> (default <code>100₴</code>, set by the King — goes to the nation vault) + <strong>logistics</strong> (<code>0.15₴/block</code> from HQ to each shop, max <code>1000₴</code>; cross-world <code>250₴</code>).</p>
+          </div>
+          <div class="card-item">
+            <span class="badge-tag" style="background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3);">Risk</span>
+            <h4>💸 Bankruptcy (3 Days)</h4>
+            <p>Can't pay upkeep? Debt accrues (<code>+10%/day</code>) plus reputation fees (<code>150₴/day</code>). Clear debt via <span class="cmd-badge" onclick="copyText('/company paydebt', 'Copied!')">/company paydebt</span>. After <strong>3 days</strong> the company is liquidated and chunks return to towns!</p>
+          </div>
+          <div class="card-item">
+            <span class="badge-tag emerald">Geopolitics</span>
+            <h4>⚔️ Relocation &amp; Confiscation</h4>
+            <p><strong>HQ relocation:</strong> <code>500₴</code> in peace / <code>3500₴</code> at war.<br><strong>Town confiscation:</strong> in peace, mayor pays <code>500₴/chunk</code> from town vault; <strong>during war it is FREE (0₴)!</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: ALL COMMANDS WITH FILTER TABS -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num"><i class="fa-solid fa-terminal"></i></div> All Commands (click to copy)</div>
+
+        <div class="cmd-tabs" id="cmdTabs">
+          <button class="cmd-tab-btn active" onclick="filterCommands('all', this)">All</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('main', this)">General</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('land', this)">Land &amp; HQ</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('trade', this)">Shops, NPC &amp; Bank</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('apt', this)">Apartments</button>
+          <button class="cmd-tab-btn" onclick="filterCommands('mayor', this)">Mayors &amp; Kings</button>
+        </div>
+
+        <div class="cmd-list" id="cmdList">
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company', 'Copied!')">/company</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Main company dashboard: create, warehouse, shares, balance history, bank, company switcher.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Stock market: buy 10/20/30% privately (LMB) or on behalf of your company (RMB).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company history', 'Copied!')">/company history</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">View full balance history: sales, purchases, taxes, loans &amp; dividends.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company deposit ', 'Copied!')">/company deposit &lt;amount&gt;</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Deposit funds into company treasury (for buy orders, taxes &amp; loans).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company withdraw ', 'Copied!')">/company withdraw &lt;amount&gt;</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Withdraw money from your company back to your personal wallet.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company paydebt', 'Copied!')">/company paydebt</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Pay off debts and reputation fees to exit bankruptcy.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company select ', 'Copied!')">/company select [name]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">List all your companies or switch the active one (if you own extra slots).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company help', 'Copied!')">/company help</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Shows a quick command overview directly in chat.</p>
+          </div>
+
+          <!-- LAND & HQ -->
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company claim', 'Copied!')">/company claim [price]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Add a chunk to your HQ or relocation draft (4 chunks in the same town).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company createshop', 'Copied!')">/company createshop [price]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Select the 1st chunk for a new shop or bank branch.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company claimshop', 'Copied!')">/company claimshop [price]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Add the 2nd shop chunk and run block check (3 chests/barrels + 2 lanterns).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company claimland', 'Copied!')">/company claimland [price]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Request 1 extra land chunk from the town mayor.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company unclaim', 'Copied!')">/company unclaim</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Release the chunk you stand on back to the town (blocked for HQ or sold apartments).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company transferland ', 'Copied!')">/company transferland &lt;company&gt;</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Transfer the current chunk to another company you own.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company relocate', 'Copied!')">/company relocate [price]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Move HQ to another town/nation (500₴ peace / 3500₴ war + land cost).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company trust add ', 'Copied!')">/company trust &lt;add|remove|list&gt; [nick]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Grant, revoke, or view trusted builders on your company's chunks.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company confirm', 'Copied!')">/company confirm [id]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Accept an increased land price proposed by the mayor.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="land">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company decline', 'Copied!')">/company decline [id]</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Reject the mayor's counter-offer and cancel the request.</p>
+          </div>
+
+          <!-- SHOPS, NPC & BANK -->
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company shop ', 'Copied!')">/company shop &lt;name&gt;</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Open a shop window while standing on company land (LMB buy, RMB sell).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company bank ', 'Copied!')">/company bank [name]</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Open bank GUI (deposits, loans, credit score, owner settings).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company npc spawn', 'Copied!')">/company npc &lt;spawn|tp|delete&gt;</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Spawn, teleport, or remove a shop/bank NPC at your branch.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="trade">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company holo ', 'Copied!')">/company holo &lt;hq|shop&gt;</span>
+              <span class="cmd-role-pill owner">Owner</span>
+            </div>
+            <p class="cmd-row-desc">Move your HQ or nearest shop hologram to your position.</p>
+          </div>
+
+          <!-- APARTMENTS -->
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt wand', 'Copied!')">/company apt wand</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">Get the Builder Wand (LMB = Corner 1, RMB = Corner 2).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt create ', 'Copied!')">/company apt create &lt;name&gt; &lt;price&gt;</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">List your selected 3D room/apartment for sale (no dots in name).</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt buy', 'Copied!')">/company apt buy</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Purchase the apartment you are standing inside and gain private access.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt holo ', 'Copied!')">/company apt holo &lt;name&gt;</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">Move an apartment's hologram to your location.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="apt">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company apt delete ', 'Copied!')">/company apt delete &lt;name&gt;</span>
+              <span class="cmd-role-pill owner">HOUSING</span>
+            </div>
+            <p class="cmd-row-desc">Delete an unsold apartment listing.</p>
+          </div>
+
+          <!-- MAYORS & KINGS -->
+          <div class="cmd-row-card" data-cat="mayor">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company requests', 'Copied!')">/company requests</span>
+              <span class="cmd-role-pill mayor">Mayor</span>
+            </div>
+            <p class="cmd-row-desc">City approval queue: LMB approve, SHIFT+LMB set custom price, RMB reject.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="mayor">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company confiscate', 'Copied!')">/company confiscate [all]</span>
+              <span class="cmd-role-pill mayor">Mayor</span>
+            </div>
+            <p class="cmd-row-desc">Seize 1 chunk (or all chunks in town). Peace: 500₴/chunk fine, War: FREE (0₴)!</p>
+          </div>
+          <div class="cmd-row-card" data-cat="mayor">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company nationtax ', 'Copied!')">/company nationtax &lt;amount&gt;</span>
+              <span class="cmd-role-pill mayor">King</span>
+            </div>
+            <p class="cmd-row-desc">Set daily company tax paid directly into your nation's treasury.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: FAQ -->
+      <div class="step-section">
+        <div class="step-title"><div class="step-num" style="background: #a855f7;">4</div> Quick FAQ</div>
+        <div class="comp-accordion-list">
+          <details class="comp-acc" style="--acc-color: #34d399;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Can multiple players own apartments in the same chunk?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Yes! Found a <strong>Housing company (HOUSING)</strong>, get <span class="cmd-badge" onclick="copyText('/company apt wand', 'Copied!')">/company apt wand</span>, select each room by 2 corners, and run <span class="cmd-badge" onclick="copyText('/company apt create room1 500', 'Copied!')">/company apt create</span>. Every buyer gets private protection strictly inside their own room.
+            </div>
+          </details>
+          <details class="comp-acc" style="--acc-color: #fbbf24;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Why does it say "Insufficient funds" or "Chunk belongs to another company"?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              • To buy items from players, top up your company balance via <span class="cmd-badge" onclick="copyText('/company deposit 1000', 'Copied!')">/company deposit 1000</span>.<br>
+              • If building apartments on a chunk owned by another company of yours, enable chunk borders (<code>F3+G</code>), stand on the chunk, and run <span class="cmd-badge" onclick="copyText('/company transferland ', 'Copied!')">/company transferland &lt;housing_company&gt;</span>.
+            </div>
+          </details>
+          <details class="comp-acc" style="--acc-color: #60a5fa;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Why can't I take a bank loan?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Check 4 things: loans must be enabled at that bank, you can only have 1 active loan server-wide, you need enough playtime hours, and your credit score must meet that specific bank's minimum requirement.
+            </div>
+          </details>
+        </div>
+
+        <div class="slots-cta-box">
+          <div class="slots-cta-info">
+            <h4>🎟️ Need More Company Slots?</h4>
+            <p>Default limits: <strong>1 company per player</strong> and <strong>3 per nation</strong>. Seasonal extra slots (valid until wipe) and combo bundles are available in our store!</p>
+          </div>
+          <a href="https://donate.homeland.pp.ua/" target="_blank" class="btn-donate">
+            <i class="fa-solid fa-gem"></i> Get Extra Slots
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer><p>Homeland Network © 2026. "Your land. Your legacy."</p></footer>
+
+  <div id="toast"></div>
+
+  <script>
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text);
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function toggleAllCompAcc(openState) {
+      document.querySelectorAll('#companyTypesList details.comp-acc').forEach(el => {
+        el.open = openState;
+      });
+    }
+
+    function filterCommands(category, btn) {
+      document.querySelectorAll('.cmd-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('#cmdList .cmd-row-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-cat') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

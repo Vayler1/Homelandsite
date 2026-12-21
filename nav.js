@@ -28,7 +28,7 @@ const langLabels = {
 const i18n = {
   uk: {
     home: "Головна", info: "Інфо", vote: "Голосування", guide: "Гайд", mechanics: "Механіки", commands: "Довідник", donate: "Донат",
-    towns: "Міста та Заводи", warfare: "Війни Націй", defence: "ППО & Блекаути", bloodnight: "Кривава Ніч",
+    towns: "Міста та Заводи", companies: "Компанії & Банки", warfare: "Війни Націй", defence: "ППО & Блекаути", bloodnight: "Кривава Ніч",
     bosses: "Міфічні Боси", buildings: "Великі Будівлі", moon: "Зона «Місяць»", brewery: "Броварня",
     vatramcBadge: "🔥 Моніторинг нового покоління",
     partnerTag: "Офіційний партнер Homeland",
@@ -41,7 +41,7 @@ const i18n = {
   },
   en: {
     home: "Home", info: "Info", vote: "Vote & Streaks", guide: "Guide", mechanics: "Mechanics", commands: "Commands", donate: "Store",
-    towns: "Towns & Industry", warfare: "Nation Wars", defence: "Air Defense & Blackouts", bloodnight: "Blood Night",
+    towns: "Towns & Industry", companies: "Companies & Banks", warfare: "Nation Wars", defence: "Air Defense & Blackouts", bloodnight: "Blood Night",
     bosses: "Mythic Bosses", buildings: "Grand Landmarks", moon: "Moon Anarchy", brewery: "Brewery",
     vatramcBadge: "🔥 Next-Gen Server List",
     partnerTag: "Official Homeland Partner",
@@ -54,7 +54,7 @@ const i18n = {
   },
   pl: {
     home: "Główna", info: "Info", vote: "Głosowanie", guide: "Poradnik", mechanics: "Mechaniki", commands: "Komendy", donate: "Sklep",
-    towns: "Miasta i Fabryki", warfare: "Wojny Nacji", defence: "Obrona Plot i Blackouty", bloodnight: "Krwawa Noc",
+    towns: "Miasta i Fabryki", companies: "Firmy i Banki", warfare: "Wojny Nacji", defence: "Obrona Plot i Blackouty", bloodnight: "Krwawa Noc",
     bosses: "Mityczni Bossowie", buildings: "Wielkie Budowle", moon: "Strefa Księżyc", brewery: "Browar",
     vatramcBadge: "🔥 Monitoring nowej generacji",
     partnerTag: "Oficjalny partner Homeland",
@@ -67,7 +67,7 @@ const i18n = {
   },
   de: {
     home: "Startseite", info: "Info", vote: "Voten", guide: "Guide", mechanics: "Mechaniken", commands: "Befehle", donate: "Shop",
-    towns: "Städte & Fabriken", warfare: "Nationenkriege", defence: "Flugabwehr & Blackouts", bloodnight: "Blutnacht",
+    towns: "Städte & Fabriken", companies: "Firmen & Banken", warfare: "Nationenkriege", defence: "Flugabwehr & Blackouts", bloodnight: "Blutnacht",
     bosses: "Mythische Bosse", buildings: "Monumentale Bauten", moon: "Zone Mond", brewery: "Brauerei",
     vatramcBadge: "🔥 Serverliste der nächsten Gen",
     partnerTag: "Offizieller Homeland Partner",
@@ -84,7 +84,7 @@ const t = i18n[lang];
 const prefix = lang === "uk" ? "" : `../${lang}/`;
 const baseRoot = lang === "uk" ? "" : "../";
 
-const mechanicsPages = ["towns.html", "warfare.html", "defence.html", "bloodnight.html", "bosses.html", "buildings.html", "moon.html", "brewery.html"];
+const mechanicsPages = ["towns.html", "companies.html", "warfare.html", "defence.html", "bloodnight.html", "bosses.html", "buildings.html", "moon.html", "brewery.html"];
 const isMechanicActive = mechanicsPages.includes(currentFile);
 
 let navHTML = `
@@ -103,6 +103,7 @@ let navHTML = `
         <i class="fa-solid fa-cubes"></i> ${t.mechanics} <i class="fa-solid fa-chevron-down caret-icon"></i>
       </a>
       <ul class="dropdown-menu">
+        <li><a href="${prefix}companies.html" class="${currentFile === 'companies.html' ? 'active' : ''}"><i class="fa-solid fa-building"></i> ${t.companies}</a></li>
         <li><a href="${prefix}towns.html" class="${currentFile === 'towns.html' ? 'active' : ''}"><i class="fa-solid fa-city"></i> ${t.towns}</a></li>
         <li><a href="${prefix}warfare.html" class="${currentFile === 'warfare.html' ? 'active' : ''}"><i class="fa-solid fa-crosshairs"></i> ${t.warfare}</a></li>
         <li><a href="${prefix}defence.html" class="${currentFile === 'defence.html' ? 'active' : ''}"><i class="fa-solid fa-shield-virus"></i> ${t.defence}</a></li>
@@ -136,8 +137,6 @@ document.write(navHTML);
 document.addEventListener("DOMContentLoaded", () => {
   const navBtns = document.querySelector(".nav-btns");
   if (navBtns) {
-
-
     if (!document.querySelector(".btn-donate")) {
       const donateBtn = document.createElement("a");
       donateBtn.href = "https://donate.homeland.pp.ua/";
@@ -148,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // АВТОМАТИЧНА ВСТАВКА БАНЕРА VATRAMC: СТРОГО В КІНЦІ КОНТЕНТУ ПЕРЕД ФУТЕРОМ
   if (!document.querySelector(".vatramc-banner-wrapper")) {
     const bannerBox = document.createElement("div");
     bannerBox.className = "vatramc-banner-wrapper";
