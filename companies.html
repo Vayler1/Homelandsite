@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="uk" href="https://homeland.pp.ua/companies.html" />
   <link rel="alternate" hreflang="en" href="https://homeland.pp.ua/en/companies.html" />
   <link rel="alternate" hreflang="x-default" href="https://homeland.pp.ua/companies.html" />
-  <meta name="description" content="Система компаній на сервері Homeland: 6 типів бізнесу, 3D-квартири в одному чанку, приватні банки з депозитами і кредитами, біржа акцій, портфель інвестора та повний список команд /company." />
+  <meta name="description" content="Система компаній на сервері Homeland: 6 типів бізнесу, 3D-квартири в одному чанку, приватні банки з депозитами і кредитами, біржа акцій із вторинним ринком перепродажу, портфель інвестора та повний список команд /company." />
 
   <style>
     /* Акордеони типів компаній та FAQ */
@@ -383,7 +383,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-val" style="color: #38bdf8;">1–90%</div>
-          <div class="stat-text">Пакети акцій: 5/10/20/30% або свій % + дивіденди</div>
+          <div class="stat-text">Акції: 5/10/20/30%, свій % та вторинний ринок</div>
         </div>
       </div>
     </div>
@@ -643,8 +643,8 @@
         <div class="cards-grid">
           <div class="card-item">
             <span class="badge-tag blue">Інвестиції</span>
-            <h4>📈 Акції та дивіденди</h4>
-            <p>Зроби компанію <strong>Публічною</strong> і продавай пакети <strong>5% / 10% / 20% / 30%</strong> або введи <strong>свій % (1–90%)</strong> у чат (мін. 10% лишається засновнику). На <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>: ЛКМ — собі, ПКМ — від компанії. Усі куплені акції й дивіденди — у <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span>!</p>
+            <h4>📈 Акції, перепродаж та дивіденди</h4>
+            <p>Засновник продає <strong>5/10/20/30%</strong> або <strong>свій % (1–90%)</strong> у чат (мін. 10% лишається у засновника). На <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span> є <strong>первинні</strong> лоти (оплата в касу компанії) і <strong>вторинний перепродаж</strong> від інвесторів (оплата напряму продавцю — працює <strong>навіть для приватних компаній</strong>, показується ціна за 1%!). Засновник теж може викупити частку назад. Керуй акціями в <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span>!</p>
           </div>
           <div class="card-item">
             <span class="badge-tag gold">Щоденні витрати</span>
@@ -705,14 +705,14 @@
               <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span>
               <span class="cmd-role-pill all">Усім</span>
             </div>
-            <p class="cmd-row-desc">Портфель інвестора (аліаси: <code>myshares</code>, <code>dividends</code>): усі куплені акції, очікувані та отримані дивіденди.</p>
+            <p class="cmd-row-desc">Портфель інвестора (аліаси: <code>myshares</code>, <code>dividends</code>): усі акції, дивіденди, перепродаж (ПКМ), зняття заявок (SHIFT+ЛКМ) і списання мертвих часток (SHIFT+ПКМ).</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
               <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>
               <span class="cmd-role-pill all">Усім</span>
             </div>
-            <p class="cmd-row-desc">Біржа акцій: купівля 5/10/20/30% або кастомних % приватно (ЛКМ) чи від імені компанії (ПКМ).</p>
+            <p class="cmd-row-desc">Біржа акцій: первинні лоти (5/10/20/30% та свій %) і вторинний перепродаж інвесторами (навіть для приватних компаній). ЛКМ — купити собі, ПКМ — від компанії (засновник може викупити назад).</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
@@ -934,6 +934,17 @@
             </summary>
             <div class="comp-acc-body">
               Введи <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span> (або натисни кнопку <strong>«Мої акції та дивіденди»</strong> у головному меню <span class="cmd-badge" onclick="copyText('/company', 'Скопійовано!')">/company</span> чи на біржі <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>). Там видно всі особисті та корпоративні пакети, очікувані дивіденди, суму вже отриманих виплат і дату останньої виплати.
+            </div>
+          </details>
+          <details class="comp-acc" style="--acc-color: #38bdf8;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Як вийти з компанії та перепродати свої акції?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Відкрий <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span> і натисни <strong>ПКМ</strong> по пакету акцій — введи в чат <code>&lt;відсоток&gt; &lt;ціна&gt;</code> (наприклад <code>5 1200</code>). Лот з’явиться на <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span> із поміткою <strong>(Перепродаж)</strong> — <strong>навіть якщо компанія стала приватною</strong>! Гроші від нового покупця (або від засновника компанії) надійдуть напряму тобі. Зняти заявку — <strong>SHIFT+ЛКМ</strong>, списати мертву частку (повернути засновнику) — <strong>SHIFT+ПКМ</strong> і слово <code>СПИСАТИ</code>.
             </div>
           </details>
           <details class="comp-acc" style="--acc-color: #34d399;">

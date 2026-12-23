@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="uk" href="https://homeland.pp.ua/companies.html" />
   <link rel="alternate" hreflang="en" href="https://homeland.pp.ua/en/companies.html" />
   <link rel="alternate" hreflang="x-default" href="https://homeland.pp.ua/companies.html" />
-  <meta name="description" content="Homeland Companies system: 6 business specializations, 3D apartments inside a single chunk, private banks with loans & deposits, stock exchange, investor portfolio, and complete /company commands." />
+  <meta name="description" content="Homeland Companies system: 6 business specializations, 3D apartments inside a single chunk, private banks with loans & deposits, stock exchange with secondary resale market, investor portfolio, and complete /company commands." />
 
   <style>
     .comp-accordion-list {
@@ -378,7 +378,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-val" style="color: #38bdf8;">1–90%</div>
-          <div class="stat-text">Share offers: 5/10/20/30% or custom % &amp; dividends</div>
+          <div class="stat-text">Shares: 5/10/20/30%, custom % &amp; resale market</div>
         </div>
       </div>
     </div>
@@ -641,8 +641,8 @@
         <div class="cards-grid">
           <div class="card-item">
             <span class="badge-tag blue">Investments</span>
-            <h4>📈 Shares &amp; Dividends</h4>
-            <p>Switch your company to <strong>Public</strong> and list <strong>5% / 10% / 20% / 30%</strong> packages or any <strong>custom % (1–90%)</strong> in chat (min 10% stays with the founder). On <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>: LMB buys privately, RMB buys as your company. Track all shares &amp; dividends in <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span>!</p>
+            <h4>📈 Shares, Resale Market &amp; Dividends</h4>
+            <p>Founders list <strong>5/10/20/30%</strong> or any <strong>custom % (1–90%)</strong> (min 10% stays with the founder). On <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span> you'll find <strong>primary</strong> offers (money goes to company treasury) and <strong>secondary resale</strong> offers from investors (paid directly to the seller, works <strong>even if the company is private</strong>, price per 1% shown!). Founders can buy their shares back too. Manage everything in <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span>!</p>
           </div>
           <div class="card-item">
             <span class="badge-tag gold">Daily Upkeep</span>
@@ -702,14 +702,14 @@
               <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span>
               <span class="cmd-role-pill all">Everyone</span>
             </div>
-            <p class="cmd-row-desc">Investor portfolio (aliases: <code>myshares</code>, <code>dividends</code>): all owned shares, expected &amp; total received dividends.</p>
+            <p class="cmd-row-desc">Investor portfolio (aliases: <code>myshares</code>, <code>dividends</code>): all shares, dividends, resale listing (RMB), cancel offers (SHIFT+LMB), and write off dead shares (SHIFT+RMB).</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
               <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>
               <span class="cmd-role-pill all">Everyone</span>
             </div>
-            <p class="cmd-row-desc">Stock market: buy 5/10/20/30% or custom % privately (LMB) or on behalf of your company (RMB).</p>
+            <p class="cmd-row-desc">Stock market: primary offers (5/10/20/30% &amp; custom %) and secondary resale listings (works even for private companies). LMB buy privately, RMB buy as company (founders can buy back).</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
@@ -931,6 +931,17 @@
             </summary>
             <div class="comp-acc-body">
               Run <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span> (or click <strong>"My Shares &amp; Dividends"</strong> inside <span class="cmd-badge" onclick="copyText('/company', 'Copied!')">/company</span> or <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>). It displays both personal and company-owned shares, expected next dividends, total dividends received, and last payout time.
+            </div>
+          </details>
+          <details class="comp-acc" style="--acc-color: #38bdf8;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Can I sell my shares to exit a company?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Yes! Open <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span> and <strong>Right-Click</strong> a holding, then enter <code>&lt;percent&gt; &lt;price&gt;</code> in chat (e.g. <code>5 1200</code>). It appears on <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span> as a <strong>(Resale)</strong> listing — <strong>even if the company became private</strong>! Money goes straight to you when another player or the founder buys it. Cancel listings with <strong>SHIFT+LMB</strong>, or write off dead shares (returned to founder) with <strong>SHIFT+RMB</strong> and typing <code>ABANDON</code>.
             </div>
           </details>
           <details class="comp-acc" style="--acc-color: #34d399;">
