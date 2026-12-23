@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="uk" href="https://homeland.pp.ua/companies.html" />
   <link rel="alternate" hreflang="en" href="https://homeland.pp.ua/en/companies.html" />
   <link rel="alternate" hreflang="x-default" href="https://homeland.pp.ua/companies.html" />
-  <meta name="description" content="Система компаній на сервері Homeland: 6 типів бізнесу, 3D-квартири в одному чанку, приватні банки з депозитами і кредитами, біржа акцій та повний список команд /company." />
+  <meta name="description" content="Система компаній на сервері Homeland: 6 типів бізнесу, 3D-квартири в одному чанку, приватні банки з депозитами і кредитами, біржа акцій, портфель інвестора та повний список команд /company." />
 
   <style>
     /* Акордеони типів компаній та FAQ */
@@ -382,8 +382,8 @@
           <div class="stat-text">Базові слоти: на гравця / на націю</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val" style="color: #38bdf8;">10–30%</div>
-          <div class="stat-text">Пакети акцій на біржі з дивідендами</div>
+          <div class="stat-val" style="color: #38bdf8;">1–90%</div>
+          <div class="stat-text">Пакети акцій: 5/10/20/30% або свій % + дивіденди</div>
         </div>
       </div>
     </div>
@@ -644,7 +644,7 @@
           <div class="card-item">
             <span class="badge-tag blue">Інвестиції</span>
             <h4>📈 Акції та дивіденди</h4>
-            <p>Зроби компанію <strong>Публічною</strong> і продавай пакети <strong>10% / 20% / 30%</strong> (мін. 10% лишається засновнику). На <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>: ЛКМ — купити собі (дивіденди тобі), ПКМ — від імені компанії (дивіденди на баланс компанії).</p>
+            <p>Зроби компанію <strong>Публічною</strong> і продавай пакети <strong>5% / 10% / 20% / 30%</strong> або введи <strong>свій % (1–90%)</strong> у чат (мін. 10% лишається засновнику). На <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>: ЛКМ — собі, ПКМ — від компанії. Усі куплені акції й дивіденди — у <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span>!</p>
           </div>
           <div class="card-item">
             <span class="badge-tag gold">Щоденні витрати</span>
@@ -684,14 +684,35 @@
               <span class="cmd-badge" onclick="copyText('/company', 'Скопійовано!')">/company</span>
               <span class="cmd-role-pill all">Усім</span>
             </div>
-            <p class="cmd-row-desc">Головне меню компанії: створення, склад, акції, історія, банк, перемикач компаній.</p>
+            <p class="cmd-row-desc">Головне меню компанії: створення, склад, акції, портфель, історія, банк, перемикач компаній.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company list', 'Скопійовано!')">/company list [сторінка]</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Список усіх компаній сервера (у стилі Towny): сортування за балансом, клікабельні назви та сторінки.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company info ', 'Скопійовано!')">/company info [назва]</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Детальна картка компанії: власник, місто/нація, баланс, податки, борги, акціонери, довірені та умови банку.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span>
+              <span class="cmd-role-pill all">Усім</span>
+            </div>
+            <p class="cmd-row-desc">Портфель інвестора (аліаси: <code>myshares</code>, <code>dividends</code>): усі куплені акції, очікувані та отримані дивіденди.</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
               <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>
               <span class="cmd-role-pill all">Усім</span>
             </div>
-            <p class="cmd-row-desc">Біржа акцій: купівля 10/20/30% приватно (ЛКМ) або від імені компанії (ПКМ).</p>
+            <p class="cmd-row-desc">Біржа акцій: купівля 5/10/20/30% або кастомних % приватно (ЛКМ) чи від імені компанії (ПКМ).</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
@@ -904,6 +925,17 @@
       <div class="step-section">
         <div class="step-title"><div class="step-num" style="background: #a855f7;">4</div> Часті питання (FAQ)</div>
         <div class="comp-accordion-list">
+          <details class="comp-acc" style="--acc-color: #c084fc;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Де дивитися куплені акції та свої дивіденди?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Введи <span class="cmd-badge" onclick="copyText('/company portfolio', 'Скопійовано!')">/company portfolio</span> (або натисни кнопку <strong>«Мої акції та дивіденди»</strong> у головному меню <span class="cmd-badge" onclick="copyText('/company', 'Скопійовано!')">/company</span> чи на біржі <span class="cmd-badge" onclick="copyText('/company market', 'Скопійовано!')">/company market</span>). Там видно всі особисті та корпоративні пакети, очікувані дивіденди, суму вже отриманих виплат і дату останньої виплати.
+            </div>
+          </details>
           <details class="comp-acc" style="--acc-color: #34d399;">
             <summary>
               <div class="comp-acc-left">
