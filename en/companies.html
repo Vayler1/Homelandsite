@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="uk" href="https://homeland.pp.ua/companies.html" />
   <link rel="alternate" hreflang="en" href="https://homeland.pp.ua/en/companies.html" />
   <link rel="alternate" hreflang="x-default" href="https://homeland.pp.ua/companies.html" />
-  <meta name="description" content="Homeland Companies system: 6 business specializations, 3D apartments inside a single chunk, private banks with loans & deposits, stock exchange, and complete /company commands." />
+  <meta name="description" content="Homeland Companies system: 6 business specializations, 3D apartments inside a single chunk, private banks with loans & deposits, stock exchange, investor portfolio, and complete /company commands." />
 
   <style>
     .comp-accordion-list {
@@ -377,8 +377,8 @@
           <div class="stat-text">Default slots: per player / per nation</div>
         </div>
         <div class="stat-box">
-          <div class="stat-val" style="color: #38bdf8;">10–30%</div>
-          <div class="stat-text">Share packages on the stock market</div>
+          <div class="stat-val" style="color: #38bdf8;">1–90%</div>
+          <div class="stat-text">Share offers: 5/10/20/30% or custom % &amp; dividends</div>
         </div>
       </div>
     </div>
@@ -642,7 +642,7 @@
           <div class="card-item">
             <span class="badge-tag blue">Investments</span>
             <h4>📈 Shares &amp; Dividends</h4>
-            <p>Switch your company to <strong>Public</strong> and list <strong>10% / 20% / 30%</strong> packages (min 10% stays with the founder). On <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>: LMB buys privately (dividends to you), RMB buys as your company (dividends to your company balance).</p>
+            <p>Switch your company to <strong>Public</strong> and list <strong>5% / 10% / 20% / 30%</strong> packages or any <strong>custom % (1–90%)</strong> in chat (min 10% stays with the founder). On <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>: LMB buys privately, RMB buys as your company. Track all shares &amp; dividends in <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span>!</p>
           </div>
           <div class="card-item">
             <span class="badge-tag gold">Daily Upkeep</span>
@@ -681,14 +681,35 @@
               <span class="cmd-badge" onclick="copyText('/company', 'Copied!')">/company</span>
               <span class="cmd-role-pill all">Everyone</span>
             </div>
-            <p class="cmd-row-desc">Main company dashboard: create, warehouse, shares, balance history, bank, company switcher.</p>
+            <p class="cmd-row-desc">Main company dashboard: create, warehouse, shares, portfolio, balance history, bank, company switcher.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company list', 'Copied!')">/company list [page]</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Towny-style list of all server companies sorted by balance, with clickable names and page arrows.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company info ', 'Copied!')">/company info [name]</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Detailed company card: owner, town/nation, balance, taxes, debts, shareholders, trusted list &amp; bank rates.</p>
+          </div>
+          <div class="cmd-row-card" data-cat="main">
+            <div class="cmd-row-top">
+              <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span>
+              <span class="cmd-role-pill all">Everyone</span>
+            </div>
+            <p class="cmd-row-desc">Investor portfolio (aliases: <code>myshares</code>, <code>dividends</code>): all owned shares, expected &amp; total received dividends.</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
               <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>
               <span class="cmd-role-pill all">Everyone</span>
             </div>
-            <p class="cmd-row-desc">Stock market: buy 10/20/30% privately (LMB) or on behalf of your company (RMB).</p>
+            <p class="cmd-row-desc">Stock market: buy 5/10/20/30% or custom % privately (LMB) or on behalf of your company (RMB).</p>
           </div>
           <div class="cmd-row-card" data-cat="main">
             <div class="cmd-row-top">
@@ -901,6 +922,17 @@
       <div class="step-section">
         <div class="step-title"><div class="step-num" style="background: #a855f7;">4</div> Quick FAQ</div>
         <div class="comp-accordion-list">
+          <details class="comp-acc" style="--acc-color: #c084fc;">
+            <summary>
+              <div class="comp-acc-left">
+                <div class="comp-acc-title">Where can I see my purchased shares and dividends?</div>
+              </div>
+              <i class="fa-solid fa-chevron-down comp-acc-arrow"></i>
+            </summary>
+            <div class="comp-acc-body">
+              Run <span class="cmd-badge" onclick="copyText('/company portfolio', 'Copied!')">/company portfolio</span> (or click <strong>"My Shares &amp; Dividends"</strong> inside <span class="cmd-badge" onclick="copyText('/company', 'Copied!')">/company</span> or <span class="cmd-badge" onclick="copyText('/company market', 'Copied!')">/company market</span>). It displays both personal and company-owned shares, expected next dividends, total dividends received, and last payout time.
+            </div>
+          </details>
           <details class="comp-acc" style="--acc-color: #34d399;">
             <summary>
               <div class="comp-acc-left">
